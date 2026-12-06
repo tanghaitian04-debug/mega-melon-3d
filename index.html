@@ -119,8 +119,18 @@
 
   <link rel="stylesheet" type="text/css" href="style.css"/>
 
+
+  <style>
+    #og-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#123332;color:#eafffa;font-family:sans-serif;z-index:99;text-align:center;padding:24px;}
+    #og-loading .spin{width:44px;height:44px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:#7be495;animation:ogspin 0.9s linear infinite;}
+    @keyframes ogspin{to{transform:rotate(360deg)}}
+    #og-loading .t1{font-size:20px;font-weight:700;}
+    #og-loading .t2{font-size:14px;opacity:.85;line-height:1.6;}
+  </style>
 </head>
 <body>
+  <div id="og-loading"><div class="spin"></div><div class="t1">3D 合成大西瓜 加载中…</div><div class="t2">首次打开需要下载约 8MB 游戏资源，网络慢时可能要等 30–60 秒，请不要关掉页面</div></div>
+
   <div id="GameDiv" cc_exact_fit_screen="true">
       <div id="Cocos3dGameContainer">
         <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
@@ -162,7 +172,7 @@
 })();
 </script>
 <script>
-    System.import('./index.js').catch(function(err) { console.error(err); })
+    System.import('./index.js').then(function(){ setTimeout(function(){ var el=document.getElementById('og-loading'); if(el) el.style.display='none'; }, 3000); }).catch(function(err) { console.error(err); })
 </script>
 
 </body>
